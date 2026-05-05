@@ -1,0 +1,98 @@
+Estilo:
+Reemplaza la paleta de colores actual (Esmeralda y Pizarra) por un nuevo tema basado en la identidad de 'Podología Integral'.
+Color Primario (Primary): Azul Cerceta Oscuro (Deep Teal). Úsalo para botones primarios, estado activo en el sidebar, y títulos principales.
+Color Secundario (Accent): Cian Turquesa Brillante (Vibrant Cyan). Úsalo para estados hover, botones secundarios, y elementos interactivos menores (checkboxes, badges).
+Backgrounds: Mantén los fondos en tonos grises muy claros (slate-50 o gray-50) y las tarjetas en blanco puro (bg-white).
+Texto: Mantén el texto principal en gris oscuro (slate-800 o gray-900) para la legibilidad.
+Indicadores de Estado: Usa Rojo Coral para Egresos/Anulados, Verde Menta para Ingresos/Completados, y Naranja Suave para Alertas/Stock bajo.
+
+ARquitectura
+1. Dashboard (Resumen de la Campaña)
+Lo que agregamos para darle valor. Son "Tarjetas" en la parte superior.
+Total de Giros Hoy: (Ej: 45)
+Nuevos Leads Captados: (Pacientes nuevos que dejaron su DNI).
+Premio más entregado: (Ej: Vale de S/ 15).
+Alertas de Stock: (Ej: ⚠️ ¡El Tratamiento VIP se está agotando! Queda 1.)
+
+🎁 2. Gestión de Premios
+Aquí Esther edita las opciones de la ruleta en tiempo real.
+Premio (Nombre): El texto que aparece en la ruleta (Ej: Exfoliación Gratis).
+Stock Total: Cuántos se presupuestaron para todo el mes (Ej: 10).
+Stock Disponible: Cuántos quedan reales (Ej: 8). Esta columna baja sola.
+Probabilidad (%): El peso matemático (Ej: 15%).
+Color en Ruleta: Un cuadrito con el color (Ej: 🟦).
+Estado: Un interruptor (Activo / Inactivo).
+Acciones: Botón de un Lápiz ✏️ (solo para Editar el nombre, aumentar o reducir el stock, nada más).
+
+👑 3. Clientes VIP (La Familia Del Castillo)
+Esta es la lista blanca. Las personas que están aquí reciben 3 intentos automáticamente.
+DNI: El número del documento (La llave principal).
+Nombre: (Opcional, solo para que Esther los reconozca).
+Intentos Configurados: (Por defecto 3).
+Fecha de Ingreso: Cuándo se añadió a la lista VIP.
+Acciones: Botón 🗑️ (Para quitarle el estado VIP si hubo un error).
+
+🌱 4. Participantes (El registro de Jugadores)
+Aquí están agrupados TODOS los que han jugado, tanto VIPs como Nuevos.
+DNI: Número de documento.
+Nombre: Nombre que ingresaron.
+Tipo de Cliente: Una etiqueta visual (👑 VIP / 🌱 Nuevo).
+Intentos Restantes: Cuántas veces más pueden girar (Ej: 0, 1 o 2).
+Acciones: Botón "+1 Intento" 🎁 (Si Esther quiere regalarle un giro extra por algún motivo especial a cualquier persona).
+
+📜 5. Historial de Interacciones (Los Resultados)
+Esta es la pantalla más importante para validar cuando el cliente envíe el mensaje por WhatsApp.
+Fecha y Hora: (Ej: 03/05/2026 - 14:30).
+DNI: Quién giró.
+Nombre: Quién giró.
+Premio Ganado (Histórico): El nombre exacto del premio que salió en ese giro.
+Código de Cupón: (Ej: MAMA-X7B9). ¡Crucial para buscar rápido!
+Estado del Cupón: Un menú desplegable (Generado 🟡 / Reclamado por WA 🟢 / Canjeado en Clínica 🔴).
+Nota: Esther cambia esto a "Canjeado" a mano cuando el paciente ya se hizo el servicio, así evita que usen el mismo cupón dos veces.
+
+
+
+🎁 Tabla Oficial de Premios y Códigos
+ID,Nombre del Premio,Stock,Formato del Cupón
+1,"""¡1 Profilaxis Integral GRATIS para Mamá!""",5,MAMA-PROFI-[XXXX]
+2,"""Reflexología Podal (Masaje) GRATIS"" (20min)",5,MAMA-RELAX-[XXXX]
+3,"""Exfoliación e hidratación profunda GRATIS"" (Válido al agendar corte de uñas)",5,MAMA-EXFOL-[XXXX]
+4,"""Crema antimicótica (Footmic) para pie de Atleta"" (Regalo sorpresa)",12,MAMA-CREMA-[XXXX]
+5,"""Tratamiento láser cortesía (1 sesión)"" (Válido al agendar sesión podológica)",5,MAMA-LASER-[XXXX]
+6,"""Vale de S/ 15.00 de descuento en tu próxima cita""",5,MAMA-VAL15-[XXXX]
+7,"""20% de descuento en el servicio para tu acompañante (¡Trae a mamá!)""",20,MAMA-ACOMP-[XXXX]
+8,"""Evaluación gratuita + 10% de descuento en laca Antimicótica""",15,MAMA-LACA-[XXXX]
+9,"""Profilaxis Integral + Limpieza facial profunda 20% dscto"" (Monto a pagar S/104.99)",10,MAMA-FACIAL-[XXXX]
+10,"""1 sesión de Tratamiento con Ácido nítrico (onicomicosis)""",20,MAMA-ACIDO-[XXXX]
+11,"""Desodorante para pies"" (Regalo sorpresa)",12,MAMA-DESOD-[XXXX]
+12,"""Trae a un amigo y obtén 50% en tu sesión podológica""",5,MAMA-AMIGO-[XXXX]
+13,"""Premio Comodín Sorpresa"" (Nombre editable en Panel Admin)",10,MAMA-EXTRA-[XXXX]
+Lógica de la Ruleta: El Embudo Perfecto
+1. Ingreso Inteligente (Búsqueda por DNI)
+La pantalla de inicio solo tiene un campo grande: "Ingresa tu DNI para jugar" y un botón. Al hacer clic, el sistema busca en la base de datos:
+👑 Escenario A (Es VIP): El sistema lo reconoce al instante. Como la clínica ya tiene su nombre asociado a ese DNI, la pantalla cambia y le da una bienvenida personalizada:
+"¡Qué alegría verte de nuevo, Ana! 🌸 Como eres parte de la Familia Del Castillo, te hemos regalado 3 INTENTOS en nuestra ruleta. ¡Mucha suerte!" (Botón: "Girar Ruleta") -> Entra directo a jugar.
+🌱 Escenario B (No está en la base VIP): El sistema detecta que es un DNI nuevo. Despliega suavemente los campos faltantes debajo del DNI con este mensaje:
+"¡Bienvenido/a a Podología Del Castillo! ✨ Por favor, completa tus datos para habilitar tu Intento Gratis por el mes de Mamá." (Campos: Nombre completo, Celular. Botón: "Ir a la Ruleta") -> Entra a jugar con 1 intento.
+2. El Dilema del Jugador (Cobrar o Arriesgar)
+El cliente gira la ruleta. Lluvia de confeti. Aparece el modal con el premio ganado. Aquí es donde aplicamos la psicología del juego:
+Si al usuario le quedan intentos (Ej: VIP que acaba de gastar su 1er giro):
+"¡Felicidades, Ana! 🌸 Acabas de ganar: [Vale de S/ 15.00]."
+(Botón Verde Principal): "🎁 ¡Me lo quedo! (Reclamar premio)" (Botón Gris Secundario): "🎲 Volver a intentar (Pierdes este premio)" Nota técnica: Es crucial advertir que si vuelven a girar, el premio actual se descarta. ¡Eso genera más emoción!
+Si el usuario decide "¡Me lo quedo!" o ya gastó su último intento: La pantalla cambia y le entrega su trofeo con un texto mucho más emocionante que un simple "tu código es":
+"¡Excelente elección! 🎉 Tu premio ya está separado a tu nombre." "🎫 Tu Ticket Dorado es: MAMA-X7B9" "Haz clic en el botón de abajo para validarlo en nuestro WhatsApp y agendar tu cita."
+3. El Cierre Seguro (Botón Mágico de WhatsApp)
+Aparece el botón verde gigante: "📲 Reclamar mi premio por WhatsApp". Al hacer clic, se abre su aplicación de WhatsApp con este mensaje listo para enviar: [https://wa.me/51996120231?text=](https://wa.me/51996120231?text=)¡Hola!%20Acabo%20de%20ganar%20en%20la%20ruleta.%20Mi%20DNI%20es%20[DNI]%20y%20mi%20código%20es%20[CÓDIGO].%20Quiero%20reclamarlo.🎁
+
+ESTRUCTURA DE RUTAS (Next.js App Router): Todo el proyecto debe estar contenido en una sola aplicación de Next.js, usando el App Router (src/app/). Las vistas estarán separadas por rutas de la siguiente manera:
+El Frontend (Para los pacientes):
+app/page.tsx (Ruta /): Es el inicio (mesdemama.delcastillo.pe). Aquí está el formulario de ingreso donde se pide el DNI.
+app/ruleta/page.tsx (Ruta /ruleta): Aquí está el juego interactivo y el modal con el botón de WhatsApp.
+El Backend / Panel de Control (Para la dueña):
+app/admin/page.tsx (Ruta /admin): Es el panel de administración (mesdemama.delcastillo.pe/admin).
+Protección: Esta ruta (/admin) debe estar protegida para que no cualquiera pueda entrar. Usa un Layout o un Middleware simple que pida una contraseña maestra antes de renderizar el panel.
+API Routes (El motor):
+Crea la carpeta app/api/... para manejar las peticiones a la base de datos (SQLite con Prisma) desde ambas vistas (ej: /api/verify-dni, /api/spin, /api/admin/premios).
+ARQUITECTURA DE DATOS (Prisma con PostgreSQL)
+⚠️ IMPORTANTE: El proyecto se desplegará en Vercel (Serverless), por lo que NO debes usar SQLite. Configura Prisma (schema.prisma) para usar el provider de postgresql. Yo conectaré mi propia base de datos externa mediante la variable de entorno DATABASE_URL.
+en README , dime la estructura de tablas con los datos poblados que debe tener mi base de datos en mi servidor de AWS para que se pueda ejecutar sin problemas.

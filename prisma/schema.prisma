@@ -1,0 +1,64 @@
+generator client {
+  provider        = "prisma-client-js"
+  previewFeatures = ["multiSchema"]
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+  schemas  = ["ruleta"]
+}
+
+model VipClient {
+  id        Int      @id @default(autoincrement())
+  dni       String   @unique
+  nombre    String?
+  intentos  Int      @default(3)
+  createdAt DateTime @default(now()) @map("created_at")
+
+  @@map("vip_clients")
+  @@schema("ruleta")
+}
+
+model Participante {
+  dni           String        @id
+  nombre        String
+  celular       String?
+  tipo          String        @default("NUEVO")
+  intentos      Int           @default(1)
+  createdAt     DateTime      @default(now()) @map("created_at")
+  interacciones Interaccion[]
+
+  @@map("participantes")
+  @@schema("ruleta")
+}
+
+model Premio {
+  id              Int           @id @default(autoincrement())
+  nombre          String
+  stockTotal      Int           @map("stock_total")
+  stockDisponible Int           @map("stock_disponible")
+  probabilidad    Float
+  color           String
+  formatoCupon    String        @map("formato_cupon")
+  activo          Boolean       @default(true)
+  interacciones   Interaccion[]
+
+  @@map("premios")
+  @@schema("ruleta")
+}
+
+model Interaccion {
+  id           Int          @id @default(autoincrement())
+  fecha        DateTime     @default(now())
+  participante Participante @relation(fields: [dni], references: [dni])
+  dni          String
+  premio       Premio       @relation(fields: [premioId], references: [id])
+  premioId     Int          @map("premio_id")
+  codigoCupon  String       @unique @map("codigo_cupon")
+  estadoCupon  String       @default("GENERADO") @map("estado_cupon")
+  descartado   Boolean      @default(false)
+
+  @@map("interacciones")
+  @@schema("ruleta")
+}
